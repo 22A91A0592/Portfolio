@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaik Ashraf Basheer Ahmad - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .name {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .about-text {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .project-card, .experience-card, .cert-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .project-card:hover, .experience-card:hover, .cert-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-title, .experience-title, .cert-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .project-meta, .experience-meta {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .project-description, .experience-description, .cert-description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-details h3 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .education-details p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .education-year {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            z-index: 1000;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            display: block;
+            padding: 8px 15px;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header, .section {
+                padding: 20px;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+            
+            .nav-menu {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                display: flex;
+                overflow-x: auto;
+                padding: 10px;
+            }
+            
+            .nav-item {
+                white-space: nowrap;
+                margin-right: 10px;
+                margin-bottom: 0;
+            }
+            
+            .education-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <div class="nav-menu">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#experience" class="nav-item">Experience</a>
+        <a href="#education" class="nav-item">Education</a>
+        <a href="#certificates" class="nav-item">Certificates</a>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="profile-img">SA</div>
+            <h1 class="name">Shaik Ashraf Basheer Ahmad</h1>
+            <p class="title">Computer Science & Engineering Student | Full Stack Developer</p>
+            <div class="contact-links">
+                <a href="mailto:your.email@example.com" class="contact-link">Email</a>
+                <a href="tel:+your-mobile" class="contact-link">Mobile</a>
+                <a href="https://github.com/ashraf-basheer" class="contact-link">GitHub</a>
+                <a href="https://linkedin.com/in/ashraf-basheer" class="contact-link">LinkedIn</a>
+            </div>
+        </header>
+
+        <section id="about" class="section">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                Driven and results-oriented final-year B.Tech Computer Science and Engineering student at Aditya Engineering College, 
+                with hands-on experience in designing, developing, and optimizing high-performance software solutions. Proficient in 
+                application development, problem-solving, and leveraging modern frameworks such as ReactJS to create scalable, 
+                innovative systems. Skilled in collaborating with cross-functional teams to deliver high-impact projects under tight 
+                deadlines. Eager to apply technical expertise in software development and hands-on experience to contribute to solving 
+                real-world challenges and driving the success of forward-thinking organizations.
+            </p>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">ReactJS</span>
+                        <span class="skill-tag">NodeJS</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>CS Fundamentals</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">OOP</span>
+                        <span class="skill-tag">DBMS</span>
+                        <span class="skill-tag">Networks</span>
+                        <span class="skill-tag">OS</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">VMware</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Problem Solving</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="project-card">
+                <h3 class="project-title">E-Commerce Application</h3>
+                <p class="project-meta">July 2024 | Mentors: Venkata Krishna sir, Vasanth sir</p>
+                <p class="project-description">
+                    Created a comprehensive e-commerce application for seamless shopping experiences, featuring interactive UI components 
+                    and efficient product management systems. The application provides users with an intuitive interface for browsing, 
+                    searching, and purchasing products with optimized performance and user experience.
+                </p>
+            </div>
+            <div class="project-card">
+                <h3 class="project-title">College Students Data Management System</h3>
+                <p class="project-meta">April 2024 | Java | Mentor: Pavan sir</p>
+                <p class="project-description">
+                    Developed a comprehensive data management system using Java that empowers college executives with tools to monitor 
+                    developer progress and track updates on college website data. The system provides real-time insights and efficient 
+                    data handling capabilities for administrative tasks.
+                </p>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <h2 class="section-title">Experience & Activities</h2>
+            <div class="experience-card">
+                <h3 class="experience-title">Summer Internship - Technical Hub</h3>
+                <p class="experience-meta">June - July 2024</p>
+                <p class="experience-description">
+                    Gained extensive experience in web development, focusing on building applications for user convenience. 
+                    Worked with modern web technologies and frameworks to create responsive and user-friendly applications.
+                </p>
+            </div>
+            <div class="experience-card">
+                <h3 class="experience-title">Application Development Training</h3>
+                <p class="experience-meta">Technical Hub Pvt Ltd | 1+ Year</p>
+                <p class="experience-description">
+                    Underwent comprehensive training under Technical Hub Pvt Ltd for over a year, working as both intern and trainee. 
+                    Gained proficiency in various technical languages and application development methodologies.
+                </p>
+            </div>
+            <div class="experience-card">
+                <h3 class="experience-title">Movie Marathon Event Organizer</h3>
+                <p class="experience-meta">Aditya University | March 2024</p>
+                <p class="experience-description">
+                    Successfully organized and conducted a college fest event, coordinating the screening of multiple films over a 
+                    24-hour period. Demonstrated leadership skills and event management capabilities while engaging the university community.
+                </p>
+            </div>
+        </section>
+
+        <section id="education" class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <div class="education-details">
+                    <h3>B.Tech - Computer Science & Engineering</h3>
+                    <p>Aditya University</p>
+                </div>
+                <div class="education-year">2022-Present</div>
+            </div>
+            <div class="education-item">
+                <div class="education-details">
+                    <h3>Intermediate - Physics, Chemistry, & Mathematics</h3>
+                    <p>Kakathiya Junior College</p>
+                </div>
+                <div class="education-year">2021-22</div>
+            </div>
+            <div class="education-item">
+                <div class="education-details">
+                    <h3>SSC - English, Science, & Mathematics</h3>
+                    <p>ZPP High School</p>
+                </div>
+                <div class="education-year">2020</div>
+            </div>
+        </section>
+
+        <section id="certificates" class="section">
+            <h2 class="section-title">Certificates</h2>
+            <div class="cert-card">
+                <h3 class="cert-title">NPTEL IOT, Cloud Computing</h3>
+                <p class="cert-description">Course completion certification in Internet of Things and Cloud Computing technologies.</p>
+            </div>
+            <div class="cert-card">
+                <h3 class="cert-title">Red Hat Certified System Administrator (RHCSA)</h3>
+                <p class="cert-description">Professional certification demonstrating proficiency in Red Hat Enterprise Linux system administration.</p>
+            </div>
+            <div class="cert-card">
+                <h3 class="cert-title">Programming Languages Certification</h3>
+                <p class="cert-description">Basic certification in C, C++, Python, Java, and SQL programming languages.</p>
+            </div>
+            <div class="cert-card">
+                <h3 class="cert-title">IT Specialist - Java</h3>
+                <p class="cert-description">Specialized certification in Java programming and application development.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-item').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initially hide sections and observe them
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Header animation
+        setTimeout(() => {
+            document.querySelector('.header').style.opacity = '1';
+            document.querySelector('.header').style.transform = 'translateY(0)';
+        }, 100);
+
+        document.querySelector('.header').style.opacity = '0';
+        document.querySelector('.header').style.transform = 'translateY(30px)';
+        document.querySelector('.header').style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    </script>
+</body>
+</html>
